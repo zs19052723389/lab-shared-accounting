@@ -2,8 +2,8 @@
 // 数据访问层：内存实体集合 + 文本文件持久化。
 // 对应实验二组件图中的 DAO 组件。
 
-#ifndef CODE_INCLUDE_REPOSITORY_H_
-#define CODE_INCLUDE_REPOSITORY_H_
+#ifndef CODE_REPOSITORY_H_
+#define CODE_REPOSITORY_H_
 
 #include <cstdint>
 #include <mutex>
@@ -105,4 +105,4 @@ class Repository {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_REPOSITORY_H_
+#endif  // CODE_REPOSITORY_H_

@@ -2,8 +2,8 @@
 // 记录管理模块：四态状态机、幂等防重、金额与权限校验。
 // 对应实验二 UML 状态图与 RecordService / RecordStateMachine。
 
-#ifndef CODE_INCLUDE_RECORD_SERVICE_H_
-#define CODE_INCLUDE_RECORD_SERVICE_H_
+#ifndef CODE_RECORD_SERVICE_H_
+#define CODE_RECORD_SERVICE_H_
 
 #include <cstdint>
 #include <ctime>
@@ -81,4 +81,4 @@ class RecordService {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_RECORD_SERVICE_H_
+#endif  // CODE_RECORD_SERVICE_H_

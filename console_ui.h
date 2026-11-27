@@ -2,8 +2,8 @@
 // 控制台界面：登录、账本、记录、审核、查询、预算、结算、日志。
 // 本实验不强制图形界面，这里以命令行菜单形式提供完整业务入口。
 
-#ifndef CODE_INCLUDE_CONSOLE_UI_H_
-#define CODE_INCLUDE_CONSOLE_UI_H_
+#ifndef CODE_CONSOLE_UI_H_
+#define CODE_CONSOLE_UI_H_
 
 #include <cstdint>
 #include <string>
@@ -95,4 +95,4 @@ class ConsoleUi {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_CONSOLE_UI_H_
+#endif  // CODE_CONSOLE_UI_H_

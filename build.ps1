@@ -1,4 +1,5 @@
 # Build script: auto-detect MSVC toolchain and compile app and tests.
+# All sources are flat in the repository root.
 # Usage:
 #   .\build.ps1          # build app
 #   .\build.ps1 -Test    # build app and unit tests
@@ -40,22 +41,20 @@ function Resolve-MsvcEnvironment {
 
 Resolve-MsvcEnvironment
 
-$srcDir = Join-Path $root "src"
-$sources = Get-ChildItem $srcDir -Filter *.cpp | ForEach-Object { $_.FullName }
-$include = Join-Path $root "include"
+$sources = Get-ChildItem $root -Filter *.cpp | Where-Object { $_.Name -ne "test_main.cpp" } | ForEach-Object { $_.FullName }
 $outDir = Join-Path $root "build"
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
 Write-Host "Compiling application ..."
-& cl /nologo /EHsc /std:c++17 /utf-8 /W4 /O2 /I $include /Fe:"$outDir\accounting.exe" /Fo:"$outDir\\" $sources
+& cl /nologo /EHsc /std:c++17 /utf-8 /W4 /O2 /I $root /Fe:"$outDir\accounting.exe" /Fo:"$outDir\\" $sources
 if ($LASTEXITCODE -ne 0) { throw "Application build failed." }
 
 if ($Test) {
     Write-Host "Compiling unit tests ..."
     $testSources = @()
     $testSources += $sources | Where-Object { $_ -notmatch "main\.cpp$" -and $_ -notmatch "console_ui\.cpp$" -and $_ -notmatch "demo\.cpp$" }
-    $testSources += Join-Path $root "tests\test_main.cpp"
-    & cl /nologo /EHsc /std:c++17 /utf-8 /W4 /O2 /I $include /Fe:"$outDir\accounting_tests.exe" /Fo:"$outDir\\" $testSources
+    $testSources += Join-Path $root "test_main.cpp"
+    & cl /nologo /EHsc /std:c++17 /utf-8 /W4 /O2 /I $root /Fe:"$outDir\accounting_tests.exe" /Fo:"$outDir\\" $testSources
     if ($LASTEXITCODE -ne 0) { throw "Unit test build failed." }
 }
 

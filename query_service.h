@@ -2,8 +2,8 @@
 // 查询统计模块：多条件查询、分类统计、成员统计。
 // 统计口径统一为“已审核且未作废”。
 
-#ifndef CODE_INCLUDE_QUERY_SERVICE_H_
-#define CODE_INCLUDE_QUERY_SERVICE_H_
+#ifndef CODE_QUERY_SERVICE_H_
+#define CODE_QUERY_SERVICE_H_
 
 #include <cstdint>
 #include <ctime>
@@ -77,4 +77,4 @@ class QueryService {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_QUERY_SERVICE_H_
+#endif  // CODE_QUERY_SERVICE_H_

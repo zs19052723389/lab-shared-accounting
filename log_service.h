@@ -1,8 +1,8 @@
 // Copyright 2026 Zhou Shuai. All rights reserved.
 // 日志服务：记录关键操作，业务接口不可修改或删除。
 
-#ifndef CODE_INCLUDE_LOG_SERVICE_H_
-#define CODE_INCLUDE_LOG_SERVICE_H_
+#ifndef CODE_LOG_SERVICE_H_
+#define CODE_LOG_SERVICE_H_
 
 #include <cstdint>
 #include <ctime>
@@ -36,4 +36,4 @@ class LogService {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_LOG_SERVICE_H_
+#endif  // CODE_LOG_SERVICE_H_

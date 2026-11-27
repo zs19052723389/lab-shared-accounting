@@ -1,8 +1,8 @@
 // Copyright 2026 Zhou Shuai. All rights reserved.
 // 口令加盐哈希：每个用户独立随机盐，多次迭代 SHA-256。
 
-#ifndef CODE_INCLUDE_PASSWORD_H_
-#define CODE_INCLUDE_PASSWORD_H_
+#ifndef CODE_PASSWORD_H_
+#define CODE_PASSWORD_H_
 
 #include <string>
 
@@ -27,4 +27,4 @@ class PasswordHasher {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_PASSWORD_H_
+#endif  // CODE_PASSWORD_H_

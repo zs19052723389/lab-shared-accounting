@@ -1,8 +1,8 @@
 // Copyright 2026 Zhou Shuai. All rights reserved.
 // 通用返回状态：封装成功/失败与提示信息。
 
-#ifndef CODE_INCLUDE_STATUS_H_
-#define CODE_INCLUDE_STATUS_H_
+#ifndef CODE_STATUS_H_
+#define CODE_STATUS_H_
 
 #include <string>
 
@@ -25,4 +25,4 @@ struct Status {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_STATUS_H_
+#endif  // CODE_STATUS_H_

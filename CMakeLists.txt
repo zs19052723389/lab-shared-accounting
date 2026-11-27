@@ -10,40 +10,39 @@ else()
   add_compile_options(-Wall -Wextra -pedantic)
 endif()
 
+# 所有源文件平铺在项目根目录。
 set(APP_SOURCES
-    src/model.cpp
-    src/util.cpp
-    src/sha256.cpp
-    src/password.cpp
-    src/repository.cpp
-    src/log_service.cpp
-    src/auth_service.cpp
-    src/ledger_service.cpp
-    src/record_service.cpp
-    src/query_service.cpp
-    src/budget_service.cpp
-    src/settlement_service.cpp
-    src/console_ui.cpp
-    src/demo.cpp
-    src/main.cpp
+    model.cpp
+    util.cpp
+    sha256.cpp
+    password.cpp
+    repository.cpp
+    log_service.cpp
+    auth_service.cpp
+    ledger_service.cpp
+    record_service.cpp
+    query_service.cpp
+    budget_service.cpp
+    settlement_service.cpp
+    console_ui.cpp
+    demo.cpp
+    main.cpp
 )
 
 add_executable(accounting ${APP_SOURCES})
-target_include_directories(accounting PRIVATE include)
 
 add_executable(accounting_tests
-    src/model.cpp
-    src/util.cpp
-    src/sha256.cpp
-    src/password.cpp
-    src/repository.cpp
-    src/log_service.cpp
-    src/auth_service.cpp
-    src/ledger_service.cpp
-    src/record_service.cpp
-    src/query_service.cpp
-    src/budget_service.cpp
-    src/settlement_service.cpp
-    tests/test_main.cpp
+    model.cpp
+    util.cpp
+    sha256.cpp
+    password.cpp
+    repository.cpp
+    log_service.cpp
+    auth_service.cpp
+    ledger_service.cpp
+    record_service.cpp
+    query_service.cpp
+    budget_service.cpp
+    settlement_service.cpp
+    test_main.cpp
 )
-target_include_directories(accounting_tests PRIVATE include)

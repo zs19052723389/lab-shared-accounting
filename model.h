@@ -2,8 +2,8 @@
 // 多人共享记账系统 - 领域模型定义
 // 对应实验二 UML 类图中的实体与枚举。
 
-#ifndef CODE_INCLUDE_MODEL_H_
-#define CODE_INCLUDE_MODEL_H_
+#ifndef CODE_MODEL_H_
+#define CODE_MODEL_H_
 
 #include <cstdint>
 #include <ctime>
@@ -149,4 +149,4 @@ struct OperationLog {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_MODEL_H_
+#endif  // CODE_MODEL_H_

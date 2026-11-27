@@ -1,8 +1,8 @@
 // Copyright 2026 Zhou Shuai. All rights reserved.
 // 预算模块：按类别、年月设置支出上限，超预算仅提示不拦截。
 
-#ifndef CODE_INCLUDE_BUDGET_SERVICE_H_
-#define CODE_INCLUDE_BUDGET_SERVICE_H_
+#ifndef CODE_BUDGET_SERVICE_H_
+#define CODE_BUDGET_SERVICE_H_
 
 #include <cstdint>
 #include <ctime>
@@ -64,4 +64,4 @@ class BudgetService {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_BUDGET_SERVICE_H_
+#endif  // CODE_BUDGET_SERVICE_H_

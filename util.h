@@ -1,8 +1,8 @@
 // Copyright 2026 Zhou Shuai. All rights reserved.
 // 通用工具：时间、金额、字符串处理的解析与格式化。
 
-#ifndef CODE_INCLUDE_UTIL_H_
-#define CODE_INCLUDE_UTIL_H_
+#ifndef CODE_UTIL_H_
+#define CODE_UTIL_H_
 
 #include <cstdint>
 #include <ctime>
@@ -58,4 +58,4 @@ std::string RandomHex(int byte_count);
 }  // namespace util
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_UTIL_H_
+#endif  // CODE_UTIL_H_

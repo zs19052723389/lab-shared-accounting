@@ -1,8 +1,8 @@
 // Copyright 2026 Zhou Shuai. All rights reserved.
 // 结算模块：基于已审核且未作废记录生成结算单，加锁并支持整单回滚。
 
-#ifndef CODE_INCLUDE_SETTLEMENT_SERVICE_H_
-#define CODE_INCLUDE_SETTLEMENT_SERVICE_H_
+#ifndef CODE_SETTLEMENT_SERVICE_H_
+#define CODE_SETTLEMENT_SERVICE_H_
 
 #include <cstdint>
 #include <ctime>
@@ -66,4 +66,4 @@ class SettlementService {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_SETTLEMENT_SERVICE_H_
+#endif  // CODE_SETTLEMENT_SERVICE_H_

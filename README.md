@@ -7,29 +7,29 @@
 
 ```
 code/
-├── requirements.md      # 简化后的需求规格（12 功能 + 4 非功能）
-├── chat.txt             # 访谈记录 + AI 交互记录 + 人工审查记录
-├── CMakeLists.txt       # CMake 构建脚本
-├── build.ps1            # Windows/MSVC 一键编译脚本
-├── style_check.ps1      # 代码风格自检脚本
-├── include/             # 头文件（模块接口）
-│   ├── model.h          # 领域实体与枚举
-│   ├── status.h         # 统一返回状态
-│   ├── util.h           # 时间/金额/字符串工具
-│   ├── sha256.h         # SHA-256 摘要
-│   ├── password.h       # 口令加盐哈希
-│   ├── repository.h     # 数据访问层
-│   ├── log_service.h    # 日志模块
-│   ├── auth_service.h   # 用户认证模块
-│   ├── ledger_service.h # 账本/成员/权限模块
-│   ├── record_service.h # 记录与状态机模块
-│   ├── query_service.h  # 查询统计模块
-│   ├── budget_service.h # 预算模块
-│   ├── settlement_service.h # 结算模块
-│   └── console_ui.h     # 控制台界面
-├── src/                 # 实现文件
-└── tests/
-    └── test_main.cpp    # 单元测试
+├── requirements.md          # 简化后的需求规格（12 功能 + 4 非功能）
+├── chat.txt                 # 访谈记录 + AI 交互记录 + 人工审查记录
+├── README.md
+├── CMakeLists.txt           # CMake 构建脚本
+├── build.ps1                # Windows/MSVC 一键编译脚本
+├── style_check.ps1          # 代码风格自检脚本
+├── test_main.cpp            # 单元测试
+├── model.h / model.cpp      # 领域实体与枚举
+├── status.h                 # 统一返回状态
+├── util.h / util.cpp        # 时间、金额、字符串工具
+├── sha256.h / sha256.cpp    # SHA-256 摘要
+├── password.h / password.cpp# 口令加盐哈希
+├── repository.h / .cpp      # 数据访问层
+├── log_service.h / .cpp     # 日志模块
+├── auth_service.h / .cpp    # 用户认证模块
+├── ledger_service.h / .cpp  # 账本、成员与权限模块
+├── record_service.h / .cpp  # 记录与状态机模块
+├── query_service.h / .cpp   # 查询统计模块
+├── budget_service.h / .cpp  # 预算模块
+├── settlement_service.h / .cpp # 结算模块
+├── console_ui.h / .cpp      # 控制台界面
+├── demo.cpp                 # 演示流程
+└── main.cpp                 # 程序入口
 ```
 
 ## 2. 编译
@@ -88,10 +88,10 @@ cmake --build build
 
 | 范围 | 行数 |
 |---|---|
-| 头文件（include） | 约 900 行 |
-| 实现（src） | 约 3400 行 |
-| **应用合计** | **约 4300 行** |
-| 单元测试 | 约 250 行 |
+| 头文件（14 个） | 约 990 行 |
+| 实现文件（15 个） | 约 3290 行 |
+| **应用合计** | **约 4280 行** |
+| 单元测试（1 个） | 约 250 行 |
 
 满足实验“代码量略大于 1500 行”的要求（不含测试与自动生成代码）。
 

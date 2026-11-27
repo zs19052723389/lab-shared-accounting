@@ -2,8 +2,8 @@
 // 账本管理模块：账本、成员关系、角色与权限矩阵。
 // 对应实验二 UML 类图中的 Ledger / LedgerMember / LedgerService / PermissionService。
 
-#ifndef CODE_INCLUDE_LEDGER_SERVICE_H_
-#define CODE_INCLUDE_LEDGER_SERVICE_H_
+#ifndef CODE_LEDGER_SERVICE_H_
+#define CODE_LEDGER_SERVICE_H_
 
 #include <cstdint>
 #include <ctime>
@@ -99,4 +99,4 @@ class LedgerService {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_LEDGER_SERVICE_H_
+#endif  // CODE_LEDGER_SERVICE_H_

@@ -1,8 +1,8 @@
 // Copyright 2026 Zhou Shuai. All rights reserved.
 // SHA-256 摘要实现（FIPS 180-4），用于口令加盐哈希。
 
-#ifndef CODE_INCLUDE_SHA256_H_
-#define CODE_INCLUDE_SHA256_H_
+#ifndef CODE_SHA256_H_
+#define CODE_SHA256_H_
 
 #include <cstdint>
 #include <string>
@@ -23,4 +23,4 @@ class Sha256 {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_SHA256_H_
+#endif  // CODE_SHA256_H_

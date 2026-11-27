@@ -1,8 +1,8 @@
 // Copyright 2026 Zhou Shuai. All rights reserved.
 // 用户认证模块：注册、登录、口令加盐哈希。
 
-#ifndef CODE_INCLUDE_AUTH_SERVICE_H_
-#define CODE_INCLUDE_AUTH_SERVICE_H_
+#ifndef CODE_AUTH_SERVICE_H_
+#define CODE_AUTH_SERVICE_H_
 
 #include <cstdint>
 #include <string>
@@ -42,4 +42,4 @@ class AuthService {
 
 }  // namespace accounting
 
-#endif  // CODE_INCLUDE_AUTH_SERVICE_H_
+#endif  // CODE_AUTH_SERVICE_H_
