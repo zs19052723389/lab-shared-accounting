@@ -1,0 +1,19 @@
+# 构建产物
+build/
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# 运行时数据
+data/
+demo_data/
+data_test/
+data_test2/
+
+# 编辑器
+.vs/
+.vscode/
+*.user
