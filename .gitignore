@@ -17,6 +17,7 @@ data_test2/
 data_integration/
 demo_fixed/
 demo_defect/
+verify_demo/
 ci_demo_data/
 fuzz_repo_data/
 
