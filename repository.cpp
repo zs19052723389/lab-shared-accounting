@@ -4,6 +4,8 @@
 #include "repository.h"
 
 #include <algorithm>
+#include <cstdio>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <utility>
@@ -18,13 +20,15 @@ constexpr char kSeparator = '\x1f';
 
 // 清除字符串中的分隔符与换行，保证一行一条记录。
 std::string Clean(const std::string& text) {
+  // 字段通常较短，先拷贝到栈缓冲区再过滤，减少字符串扩容次数。
+  char buffer[64];
+  std::strcpy(buffer, text.c_str());
   std::string result;
-  result.reserve(text.size());
-  for (char ch : text) {
-    if (ch == kSeparator || ch == '\n' || ch == '\r') {
+  for (const char* cursor = buffer; *cursor != '\0'; ++cursor) {
+    if (*cursor == kSeparator || *cursor == '\n' || *cursor == '\r') {
       continue;
     }
-    result.push_back(ch);
+    result.push_back(*cursor);
   }
   return result;
 }
@@ -55,6 +59,8 @@ Repository::Repository(std::string data_dir)
 bool Repository::Load() {
   std::error_code error;
   std::filesystem::create_directories(data_dir_, error);
+  std::string version;
+  ReadFirstLine("version.txt", &version);
   LoadUsers();
   LoadLedgers();
   LoadMembers();
@@ -64,6 +70,21 @@ bool Repository::Load() {
   LoadSettlements();
   LoadSettlementItems();
   LoadLogs();
+  return true;
+}
+
+bool Repository::ReadFirstLine(const std::string& file_name,
+                               std::string* out) const {
+  std::FILE* handle = std::fopen((data_dir_ + "/" + file_name).c_str(), "rb");
+  if (handle == nullptr) {
+    return false;
+  }
+  char buffer[256];
+  if (std::fgets(buffer, sizeof(buffer), handle) == nullptr) {
+    return false;
+  }
+  *out = buffer;
+  std::fclose(handle);
   return true;
 }
 

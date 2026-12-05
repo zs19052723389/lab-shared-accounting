@@ -1,0 +1,62 @@
+auth_service.cpp:0:information:normalCheckLevelMaxBranches:Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches.
+auth_service.cpp:69:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+auth_service.cpp:78:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+budget_service.cpp:0:information:normalCheckLevelMaxBranches:Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches.
+budget_service.cpp:79:style:constVariablePointer:Variable 'target' can be declared as pointer to const
+budget_service.cpp:34:style:useStlAlgorithm:Consider using std::any_of algorithm instead of a raw loop.
+budget_service.cpp:47:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+budget_service.cpp:81:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+console_ui.cpp:0:information:normalCheckLevelMaxBranches:Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches.
+console_ui.cpp:737:warning:objectIndex:The address of variable 'categories' might be accessed at non-zero index.
+console_ui.cpp:740:style:functionStatic:The member function 'accounting::ConsoleUi::ReadRecordTime' can be static.
+console_ui.cpp:75:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+demo.cpp:171:style:useStlAlgorithm:Consider using std::accumulate algorithm instead of a raw loop.
+demo.cpp:234:style:useStlAlgorithm:Consider using std::accumulate algorithm instead of a raw loop.
+ledger_service.cpp:0:information:normalCheckLevelMaxBranches:Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches.
+ledger_service.cpp:21:style:functionStatic:The member function 'accounting::LedgerService::RoleAllowed' can be static.
+ledger_service.cpp:106:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+ledger_service.cpp:133:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+ledger_service.cpp:144:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+ledger_service.cpp:154:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+ledger_service.cpp:208:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+ledger_service.cpp:252:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+ledger_service.cpp:287:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+ledger_service.cpp:302:style:useStlAlgorithm:Consider using std::copy_if algorithm instead of a raw loop.
+ledger_service.cpp:325:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+ledger_service.cpp:342:style:useStlAlgorithm:Consider using std::copy_if algorithm instead of a raw loop.
+ledger_service.cpp:350:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+log_service.cpp:0:information:normalCheckLevelMaxBranches:Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches.
+query_service.cpp:0:information:normalCheckLevelMaxBranches:Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches.
+query_service.cpp:17:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+query_service.cpp:167:error:legacyUninitvar:Uninitialized variable: total
+record_service.cpp:0:information:normalCheckLevelMaxBranches:Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches.
+record_service.cpp:247:style:constVariablePointer:Variable 'record' can be declared as pointer to const
+record_service.cpp:54:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+record_service.cpp:63:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+record_service.cpp:74:style:useStlAlgorithm:Consider using std::copy_if algorithm instead of a raw loop.
+record_service.cpp:130:style:useStlAlgorithm:Consider using std::any_of algorithm instead of a raw loop.
+record_service.cpp:152:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+record_service.cpp:163:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+record_service.cpp:219:style:useStlAlgorithm:Consider using std::any_of algorithm instead of a raw loop.
+repository.cpp:84:error:resourceLeak:Resource leak: handle
+repository.cpp:322:style:useStlAlgorithm:Consider using std::transform algorithm instead of a raw loop.
+repository.cpp:331:style:useStlAlgorithm:Consider using std::transform algorithm instead of a raw loop.
+repository.cpp:340:style:useStlAlgorithm:Consider using std::transform algorithm instead of a raw loop.
+repository.cpp:351:style:useStlAlgorithm:Consider using std::transform algorithm instead of a raw loop.
+repository.cpp:359:style:useStlAlgorithm:Consider using std::transform algorithm instead of a raw loop.
+repository.cpp:375:style:useStlAlgorithm:Consider using std::transform algorithm instead of a raw loop.
+repository.cpp:387:style:useStlAlgorithm:Consider using std::transform algorithm instead of a raw loop.
+repository.cpp:398:style:useStlAlgorithm:Consider using std::transform algorithm instead of a raw loop.
+repository.cpp:409:style:useStlAlgorithm:Consider using std::transform algorithm instead of a raw loop.
+settlement_service.cpp:0:information:normalCheckLevelMaxBranches:Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches.
+settlement_service.cpp:29:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+settlement_service.cpp:41:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+settlement_service.cpp:169:style:useStlAlgorithm:Consider using std::copy_if algorithm instead of a raw loop.
+settlement_service.cpp:184:style:useStlAlgorithm:Consider using std::copy_if algorithm instead of a raw loop.
+test_main.cpp:137:style:useStlAlgorithm:Consider using std::find_if algorithm instead of a raw loop.
+test_main.cpp:215:style:useStlAlgorithm:Consider using std::accumulate algorithm instead of a raw loop.
+util.cpp:0:information:normalCheckLevelMaxBranches:Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches.
+util.cpp:209:style:knownConditionTrueFalse:Condition 'fraction_text.empty()' is always false
+util.cpp:104:style:useStlAlgorithm:Consider using std::all_of or std::none_of algorithm instead of a raw loop.
+util.cpp:223:style:useStlAlgorithm:Consider using std::all_of or std::none_of algorithm instead of a raw loop.
+nofile:0:information:checkersReport:Active checkers: 177/189 (use --checkers-report=<filename> to see details)

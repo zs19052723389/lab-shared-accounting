@@ -41,7 +41,11 @@ function Resolve-MsvcEnvironment {
 
 Resolve-MsvcEnvironment
 
-$sources = Get-ChildItem $root -Filter *.cpp | Where-Object { $_.Name -ne "test_main.cpp" } | ForEach-Object { $_.FullName }
+$testFileNames = @("test_main.cpp", "unit_money_tests.cpp",
+                   "integration_tests.cpp", "fuzz_target.cpp")
+$sources = Get-ChildItem $root -Filter *.cpp |
+    Where-Object { $testFileNames -notcontains $_.Name } |
+    ForEach-Object { $_.FullName }
 $outDir = Join-Path $root "build"
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
@@ -50,12 +54,25 @@ Write-Host "Compiling application ..."
 if ($LASTEXITCODE -ne 0) { throw "Application build failed." }
 
 if ($Test) {
-    Write-Host "Compiling unit tests ..."
-    $testSources = @()
-    $testSources += $sources | Where-Object { $_ -notmatch "main\.cpp$" -and $_ -notmatch "console_ui\.cpp$" -and $_ -notmatch "demo\.cpp$" }
-    $testSources += Join-Path $root "test_main.cpp"
-    & cl /nologo /EHsc /std:c++17 /utf-8 /W4 /O2 /I $root /Fe:"$outDir\accounting_tests.exe" /Fo:"$outDir\\" $testSources
-    if ($LASTEXITCODE -ne 0) { throw "Unit test build failed." }
+    $libSources = $sources | Where-Object {
+        $_ -notmatch "\\main\.cpp$" -and $_ -notmatch "\\console_ui\.cpp$" -and
+        $_ -notmatch "\\demo\.cpp$"
+    }
+    $targets = @(
+        @{ Name = "accounting_tests.exe";
+           Sources = $libSources + (Join-Path $root "test_main.cpp") },
+        @{ Name = "unit_money_tests.exe";
+           Sources = @((Join-Path $root "util.cpp"),
+                       (Join-Path $root "unit_money_tests.cpp")) },
+        @{ Name = "integration_tests.exe";
+           Sources = $libSources + (Join-Path $root "integration_tests.cpp") }
+    )
+    foreach ($target in $targets) {
+        Write-Host ("Compiling " + $target.Name + " ...")
+        & cl /nologo /EHsc /std:c++17 /utf-8 /W4 /O2 /I $root `
+            "/Fe:$outDir\$($target.Name)" "/Fo:$outDir\\" $target.Sources
+        if ($LASTEXITCODE -ne 0) { throw ($target.Name + " build failed.") }
+    }
 }
 
 Write-Host "Build finished. Output: $outDir"

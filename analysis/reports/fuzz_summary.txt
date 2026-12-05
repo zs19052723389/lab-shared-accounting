@@ -1,0 +1,69 @@
+# 模糊测试记录
+
+## 工具与原因
+
+- 工具：LLVM libFuzzer + AddressSanitizer（clang-cl 23.1.7）。
+- 说明：AFL++ 依赖 Linux（本机为 Windows，未安装 WSL 与 Linux 环境），
+  因此改用同为覆盖率引导的 libFuzzer，并开启 AddressSanitizer 捕获内存越界，
+  满足“模糊测试工具 + 崩溃用例 + 复现”的要求。
+
+## 构建
+
+    powershell -File .\analysis\build_fuzz.ps1 -LlvmDir <LLVM 根目录>
+
+等价命令：
+
+    clang-cl /std:c++17 /EHsc /O1 /I . -D_DISABLE_STRING_ANNOTATION /D_DISABLE_VECTOR_ANNOTATION \
+        -fsanitize=fuzzer,address fuzz_target.cpp util.cpp repository.cpp model.cpp \
+        /Fe:build\fuzz_target.exe /Fo:build\fuzzobj\
+
+## 测试目标
+
+fuzz_target.cpp 以首字节分发：
+- 'M'：util::ParseMoney
+- 'T'：util::ParseTime
+- 'R'：Repository::Save（备注字段经 Clean 落盘）
+
+## 第 1 轮：栈缓冲区溢出（植入缺陷 D1）
+
+    初始语料：M12.34 / M0.01 / T2026-11-27 10:00 / T2026-11-27 / Rshort-note
+    命令：build\fuzz_target.exe build\corpus -max_total_time=60 -artifact_prefix=build\crashes\
+    结果：执行 19173 次后崩溃，用例写入 build\crashes\crash-cfe841263925a0d93052bfaa5d6a23da3af5609d（65 字节）
+
+复现输出（节选）：
+
+    ==10740==ERROR: AddressSanitizer: stack-buffer-overflow on address ...
+    WRITE of size 65 at 0x00da206fde60 thread T0
+        #0 ... in _asan_wrap_strcpy
+        #1 ... in accounting::Repository::Save
+        #3 ... in LLVMFuzzerTestOneInput
+
+定位：repository.cpp 的 Clean() 使用 char buffer[64] + std::strcpy 拷贝字段，
+备注、哈希等长度超过 63 字节时越界写入栈缓冲区。
+
+## 第 2 轮：未捕获异常（真实缺陷 D5）
+
+    初始语料：T2026-11-27 10:00 / T999999999999-01-01
+    命令：build\fuzz_target.exe build\corpus_time -max_total_time=30 -artifact_prefix=build\crashes_time\
+    结果：用例写入 build\crashes_time\crash-e75d483f20aaa51c99da279cdb9b0303e97dbf41，
+          内容为 "T999999999999-01-01"（21 字节）
+
+复现输出（节选）：
+
+    ==24320== ERROR: libFuzzer: deadly signal
+        #11 ... in _CxxThrowException
+    SUMMARY: libFuzzer: deadly signal
+
+定位：util.cpp 的 ParseTime 先判断字段全为数字，再直接 std::stoi；
+年份等字段位数过长时 std::stoi 抛出 std::out_of_range，程序未捕获而终止。
+
+## 修复后的回归
+
+1. 回放两个历史崩溃用例：均输出 “Executed ... in 1 ms”，退出码 0。
+2. 重新运行 60 秒：
+
+    Done 548851 runs in 61 second(s)
+    stat::number_of_executed_units: 548851
+    stat::new_units_added:          577
+
+期间没有产生任何崩溃用例。

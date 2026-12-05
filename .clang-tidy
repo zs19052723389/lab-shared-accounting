@@ -1,0 +1,30 @@
+---
+# Clang-Tidy 配置：启用缺陷检测、静态分析器、可移植性与性能检查。
+# Cppcheck 与 Clang-Tidy 互补：前者偏规则匹配与数据流，后者带 Clang 静态分析器。
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-exception-escape,
+  -readability-magic-numbers,
+  -readability-identifier-length,
+  -readability-function-cognitive-complexity,
+  -readability-convert-member-functions-to-static,
+  -readability-static-accessed-through-instance,
+  -readability-else-after-return,
+  -readability-redundant-member-init,
+  -cert-err58-cpp,
+  -performance-enum-size,
+  -portability-avoid-pragma-once,
+  -readability-uppercase-literal-suffix,
+  -readability-avoid-nested-conditional-operator,
+  -readability-use-anyofallof
+WarningsAsErrors: ''
+HeaderFilterRegex: ''
+FormatStyle: none
+...

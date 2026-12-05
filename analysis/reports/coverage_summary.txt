@@ -1,0 +1,19 @@
+# 金额解析子功能覆盖率报告
+
+测量工具：LLVM 23.1.7（clang-cl -fprofile-instr-generate -fcoverage-mapping + llvm-cov）
+测试对象：util::ParseMoney / util::FormatMoney
+测试用例：unit_money_tests.cpp，30 条断言（含 8 条合法值、16 条非法值、2 条空指针、4 条格式化）
+
+## ParseMoney 函数行覆盖
+
+instrumented lines: 49, covered: 49, percent: 100.00%
+
+## util.cpp 文件整体覆盖（仅运行金额测试时）
+
+Filename                Regions  Missed  Cover   Functions  Missed  Executed  Lines  Missed  Cover   Branches  Missed  Cover
+unit_money_tests.cpp         19       3  84.21%          7       0   100.00%     68       7  89.71%        12       5  58.33%
+util.cpp                    151      89  41.06%         14      10    28.57%    218     136  37.61%       116      69  40.52%
+
+说明：util.cpp 中还有时间解析、字符串切分等未被本组用例覆盖的函数，
+因此文件整体覆盖率较低；本题要求的子功能（ParseMoney）行覆盖率为 100%，
+且用例数 30 条超过 10 条的要求。

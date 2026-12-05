@@ -79,6 +79,8 @@ class Repository {
   bool ReadLines(const std::string& file_name,
                  std::vector<std::vector<std::string>>* rows) const;
 
+  bool ReadFirstLine(const std::string& file_name, std::string* out) const;
+
   std::string data_dir_;
   std::mutex mutex_;
 
