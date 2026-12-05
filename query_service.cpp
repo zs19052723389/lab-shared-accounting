@@ -150,7 +150,7 @@ std::vector<MemberStat> QueryService::MemberStats(
 int64_t QueryService::SumApprovedExpense(int64_t ledger_id,
                                          int64_t category_id, int year,
                                          int month) const {
-  int64_t total;
+  int64_t total = 0;
   for (const Record& record : repository_->records()) {
     if (record.ledger_id != ledger_id || record.category_id != category_id) {
       continue;

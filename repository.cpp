@@ -4,8 +4,6 @@
 #include "repository.h"
 
 #include <algorithm>
-#include <cstdio>
-#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <utility>
@@ -20,15 +18,13 @@ constexpr char kSeparator = '\x1f';
 
 // 清除字符串中的分隔符与换行，保证一行一条记录。
 std::string Clean(const std::string& text) {
-  // 字段通常较短，先拷贝到栈缓冲区再过滤，减少字符串扩容次数。
-  char buffer[64];
-  std::strcpy(buffer, text.c_str());
   std::string result;
-  for (const char* cursor = buffer; *cursor != '\0'; ++cursor) {
-    if (*cursor == kSeparator || *cursor == '\n' || *cursor == '\r') {
+  result.reserve(text.size());
+  for (char ch : text) {
+    if (ch == kSeparator || ch == '\n' || ch == '\r') {
       continue;
     }
-    result.push_back(*cursor);
+    result.push_back(ch);
   }
   return result;
 }
@@ -75,16 +71,18 @@ bool Repository::Load() {
 
 bool Repository::ReadFirstLine(const std::string& file_name,
                                std::string* out) const {
-  std::FILE* handle = std::fopen((data_dir_ + "/" + file_name).c_str(), "rb");
-  if (handle == nullptr) {
+  std::ifstream input(data_dir_ + "/" + file_name, std::ios::binary);
+  if (!input.is_open()) {
     return false;
   }
-  char buffer[256];
-  if (std::fgets(buffer, sizeof(buffer), handle) == nullptr) {
+  std::string line;
+  if (!std::getline(input, line)) {
     return false;
   }
-  *out = buffer;
-  std::fclose(handle);
+  if (!line.empty() && line.back() == '\r') {
+    line.pop_back();
+  }
+  *out = line;
   return true;
 }
 

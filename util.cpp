@@ -90,6 +90,11 @@ bool ParseTime(const std::string& text, std::time_t* out) {
       !IsDigits(date_fields[1]) || !IsDigits(date_fields[2])) {
     return false;
   }
+  // 先限制字段长度，避免 std::stoi 在超长数字上抛出 out_of_range。
+  if (date_fields[0].size() > 4 || date_fields[1].size() > 2 ||
+      date_fields[2].size() > 2) {
+    return false;
+  }
   int year = std::stoi(date_fields[0]);
   int month = std::stoi(date_fields[1]);
   int day = std::stoi(date_fields[2]);
@@ -102,7 +107,7 @@ bool ParseTime(const std::string& text, std::time_t* out) {
       return false;
     }
     for (const std::string& field : time_fields) {
-      if (!IsDigits(field)) {
+      if (!IsDigits(field) || field.size() > 2) {
         return false;
       }
     }
@@ -112,8 +117,9 @@ bool ParseTime(const std::string& text, std::time_t* out) {
       second = std::stoi(time_fields[2]);
     }
   }
-  if (month < 1 || month > 12 || day < 1 || day > 31 || hour < 0 || hour > 23 ||
-      minute < 0 || minute > 59 || second < 0 || second > 59) {
+  if (year < 1900 || year > 2100 || month < 1 || month > 12 || day < 1 ||
+      day > 31 || hour < 0 || hour > 23 || minute < 0 || minute > 59 ||
+      second < 0 || second > 59) {
     return false;
   }
   std::tm tm_value{};
@@ -206,8 +212,7 @@ bool ParseMoney(const std::string& text, int64_t* cents) {
     }
   }
   long long fraction_value =
-      fraction_text.empty() ? 0 : (fraction_text[0] - '0') * 10 +
-                                           (fraction_text[1] - '0');
+      (fraction_text[0] - '0') * 10 + (fraction_text[1] - '0');
   long long value = integer_value * 100 + fraction_value;
   if (value <= 0) {
     return false;  // 零拒绝。

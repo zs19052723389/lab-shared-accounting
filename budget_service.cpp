@@ -122,17 +122,17 @@ std::vector<BudgetView> BudgetService::ListBudgets(int64_t ledger_id, int year,
     if (year > 0 && (budget.year != year || budget.month != month)) {
       continue;
     }
-    BudgetView* view = new BudgetView();
-    view->budget_id = budget.id;
-    view->category_id = budget.category_id;
-    view->category_name = ledgers_->CategoryName(budget.category_id);
-    view->year = budget.year;
-    view->month = budget.month;
-    view->limit_cents = budget.limit_cents;
-    view->used_cents = query_->SumApprovedExpense(
+    BudgetView view;
+    view.budget_id = budget.id;
+    view.category_id = budget.category_id;
+    view.category_name = ledgers_->CategoryName(budget.category_id);
+    view.year = budget.year;
+    view.month = budget.month;
+    view.limit_cents = budget.limit_cents;
+    view.used_cents = query_->SumApprovedExpense(
         ledger_id, budget.category_id, budget.year, budget.month);
-    view->over_budget = view->used_cents > view->limit_cents;
-    views.push_back(*view);
+    view.over_budget = view.used_cents > view.limit_cents;
+    views.push_back(view);
   }
   return views;
 }
