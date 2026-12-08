@@ -1,0 +1,77 @@
+{
+  "project": "多人共享记账系统（C++17）",
+  "experiment": "实验四：软件分析、测试与修复",
+  "tool": "DeepSeek-V4.1-Flash（大语言模型）",
+  "description": "大模型分析提出并经人工核查确认真实存在的问题。",
+  "analyzed_revision": "1683354（植入缺陷后的版本）",
+  "generated_at": "2026-12-08",
+  "summary": {
+    "total": 5,
+    "true_positive": 5,
+    "false_positive": 0
+  },
+  "prompt_file": "prompt_and_result.txt",
+  "manual_review": "7 条候选中 5 条成立、2 条不成立",
+  "items": [
+    {
+      "id": "LLM-001",
+      "file": "util.cpp",
+      "function": "ParseTime",
+      "line": 98,
+      "category": "CWE-248 未捕获异常",
+      "message": "字段只校验是否为数字，未限制长度，直接 std::stoi；输入 999999999999-01-01 抛出 std::out_of_range 导致进程终止。",
+      "verdict": "true_positive",
+      "verification": "libFuzzer + ASan 复现（crash-e75d483f20aaa51c99da279cdb9b0303e97dbf41）",
+      "fix_status": "已修复（报告 3.5，增加长度与年份范围校验）",
+      "defect_id": "D5"
+    },
+    {
+      "id": "LLM-002",
+      "file": "repository.cpp",
+      "function": "Clean",
+      "line": 25,
+      "category": "CWE-120 栈缓冲区溢出",
+      "message": "把任意长度字段 strcpy 到 char[64]，口令哈希为 64 字符，加结束符即越界写栈。",
+      "verdict": "true_positive",
+      "verification": "clang-tidy 检出；AddressSanitizer 复现 stack-buffer-overflow",
+      "fix_status": "已修复（报告 3.1，改为 std::string 过滤）",
+      "defect_id": "D1"
+    },
+    {
+      "id": "LLM-003",
+      "file": "budget_service.cpp",
+      "function": "ListBudgets",
+      "line": 115,
+      "category": "CWE-401 内存泄漏",
+      "message": "new BudgetView 后只把对象内容 push_back 进容器，指针丢失且没有 delete。",
+      "verdict": "true_positive",
+      "verification": "人工代码复核；Cppcheck 与 clang-tidy 均未报出",
+      "fix_status": "已修复（报告 3.3，改为栈对象）",
+      "defect_id": "D3"
+    },
+    {
+      "id": "LLM-004",
+      "file": "auth_service.cpp",
+      "function": "Register",
+      "line": 11,
+      "category": "CWE-367 TOCTOU 竞态",
+      "message": "用户名查重与插入不在同一临界区，两个线程并发注册同名用户时可能同时通过检查。",
+      "verdict": "true_positive",
+      "verification": "人工代码复核",
+      "fix_status": "未修复，列入后续改进",
+      "defect_id": null
+    },
+    {
+      "id": "LLM-005",
+      "file": "repository.cpp",
+      "function": "ToInt64",
+      "line": 40,
+      "category": "CWE-248 未捕获异常",
+      "message": "数据文件被损坏或手工修改时 std::stoll 抛出异常，程序启动即终止。",
+      "verdict": "true_positive",
+      "verification": "人工代码路径分析",
+      "fix_status": "未修复，列入后续改进",
+      "defect_id": null
+    }
+  ]
+}

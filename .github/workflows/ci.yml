@@ -28,27 +28,33 @@ jobs:
         with:
           arch: x64
 
+      # 源码位于 project 目录，后续步骤都在该目录下执行。
       # 编译主程序以及三个测试可执行文件；任何编译错误都会让流水线失败。
       - name: 编译主程序与测试
         shell: pwsh
+        working-directory: project
         run: .\build.ps1 -Test
 
       # 核心单元测试：哈希、金额、状态机、并发与业务流程。
       - name: 运行核心单元测试
         shell: pwsh
+        working-directory: project
         run: .\build\accounting_tests.exe
 
       # 金额解析子功能的专项单元测试（30 条断言）。
       - name: 运行金额解析单元测试
         shell: pwsh
+        working-directory: project
         run: .\build\unit_money_tests.exe
 
       # 跨 7 个模块的集成测试。
       - name: 运行集成测试
         shell: pwsh
+        working-directory: project
         run: .\build\integration_tests.exe
 
       # 运行演示流程，验证端到端业务链路。
       - name: 运行业务演示
         shell: pwsh
+        working-directory: project
         run: .\build\accounting.exe --demo --data ci_demo_data

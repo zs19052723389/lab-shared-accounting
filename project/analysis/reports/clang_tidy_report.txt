@@ -1,0 +1,358 @@
+﻿
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\auth_service.cpp:49:21: warning: method 'Login' can be made const [readability-make-member-function-const]
+   49 | Status AuthService::Login(const std::string& username,
+      |                     ^
+   50 |                           const std::string& password, Session* session) {
+      |                                                                          const
+
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\console_ui.cpp:188:10: warning: nested 'if' statements can be merged together [readability-redundant-nested-if]
+  188 |   } else if (choice == 4) {
+      |          ^   ~~~~~~~~~~~  ~
+      |              (choice == 4) && (EnsureLedger())
+  189 |     if (EnsureLedger()) {
+      |     ~~~~~~~~~~~~~~~~~~~
+  190 |       PrintStatus(
+  191 |           ledgers_.DissolveLedger(session_.user_id, current_ledger_id_));
+  192 |     }
+  193 |   }
+      |   ~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\console_ui.cpp:189:5: note: nested 'if' statement to merge declared here
+  189 |     if (EnsureLedger()) {
+      |     ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\console_ui.cpp:341:17: warning: method 'EnsureLoggedIn' can be made const [readability-make-member-function-const]
+  341 | bool ConsoleUi::EnsureLoggedIn() {
+      |                 ^
+      |                                  const
+
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\ledger_service.cpp:15:82: warning: initializer list should have a trailing comma [readability-trailing-comma]
+   15 |                                            "濞变箰", "鍖荤枟", "鏁欒偛", "鍏朵粬"};
+      |                                                                          ^
+      |                                                                          ,
+
+
+
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\password.cpp:17:5: warning: string concatenation results in allocation of unnecessary temporary strings; consider using 'operator+=' or 'string::append()' instead [performance-inefficient-string-concatenation]
+   17 |     digest = Sha256::HexDigest(digest + salt);
+      |     ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:26:3: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   26 |   localtime_s(&tm_value, &value);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:26:3: note: cast the expression to void to silence this warning
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:48:5: warning: nested 'if' statements can be merged together [readability-redundant-nested-if]
+   48 |     if (condition.has_time) {
+      |     ^   ~~~~~~~~~~~~~~~~~~  ~
+   49 |       if (record.record_time < condition.begin_time ||
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   50 |           record.record_time > condition.end_time) {
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   51 |         continue;
+   52 |       }
+   53 |     }
+      |     ~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:49:7: note: nested 'if' statement to merge declared here
+   49 |       if (record.record_time < condition.begin_time ||
+      |       ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:54:5: warning: nested 'if' statements can be merged together [readability-redundant-nested-if]
+   54 |     if (condition.has_amount) {
+      |     ^   ~~~~~~~~~~~~~~~~~~~~  ~
+   55 |       if (record.amount_cents < condition.min_cents ||
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |           record.amount_cents > condition.max_cents) {
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   57 |         continue;
+   58 |       }
+   59 |     }
+      |     ~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:55:7: note: nested 'if' statement to merge declared here
+   55 |       if (record.amount_cents < condition.min_cents ||
+      |       ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:91:5: warning: nested 'if' statements can be merged together [readability-redundant-nested-if]
+   91 |     if (has_time) {
+      |     ^   ~~~~~~~~  ~
+      |         (has_time) && (record.record_time < begin || record.record_time > end)
+   92 |       if (record.record_time < begin || record.record_time > end) {
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   93 |         continue;
+   94 |       }
+   95 |     }
+      |     ~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:92:7: note: nested 'if' statement to merge declared here
+   92 |       if (record.record_time < begin || record.record_time > end) {
+      |       ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:167:11: warning: The left expression of the compound assignment uses uninitialized memory [clang-analyzer-core.uninitialized.Assign]
+  167 |     total += record.amount_cents;
+      |     ~~~~~ ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:153:3: note: 'total' declared without an initial value
+  153 |   int64_t total;
+      |   ^~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:155:9: note: Assuming 'ledger_id' is equal to field 'ledger_id'
+  155 |     if (record.ledger_id != ledger_id || record.category_id != category_id) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:155:9: note: Left side of '||' is false
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:155:42: note: Assuming 'category_id' is equal to field 'category_id'
+  155 |     if (record.ledger_id != ledger_id || record.category_id != category_id) {
+      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:155:5: note: Taking false branch
+  155 |     if (record.ledger_id != ledger_id || record.category_id != category_id) {
+      |     ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:158:9: note: Assuming field 'type' is equal to kExpense
+  158 |     if (record.type != RecordType::kExpense) {
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:158:5: note: Taking false branch
+  158 |     if (record.type != RecordType::kExpense) {
+      |     ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:161:5: note: Taking false branch
+  161 |     if (!IsCountable(record.status)) {
+      |     ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:164:5: note: Taking false branch
+  164 |     if (!SameYearMonth(record.record_time, year, month)) {
+      |     ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:167:11: note: The left expression of the compound assignment uses uninitialized memory
+  167 |     total += record.amount_cents;
+      |     ~~~~~ ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:169:3: warning: Undefined or garbage value returned to caller [clang-analyzer-core.uninitialized.UndefReturn]
+  169 |   return total;
+      |   ^      ~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:153:3: note: 'total' declared without an initial value
+  153 |   int64_t total;
+      |   ^~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\query_service.cpp:169:3: note: Undefined or garbage value returned to caller
+  169 |   return total;
+      |   ^      ~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\record_service.cpp:193:19: warning: 'record' could be moved here [performance-use-std-move]
+  193 |     *out_record = record;
+      |                   ^~~~~~
+      |                   std::move(record)
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:25:3: warning: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119 [clang-analyzer-security.insecureAPI.strcpy]
+   25 |   std::strcpy(buffer, text.c_str());
+      |   ^~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:25:3: note: Call to function 'strcpy' is insecure as it does not provide bounding of the memory buffer. Replace unbounded copy functions with analogous functions that support length arguments such as 'strlcpy'. CWE-119
+   25 |   std::strcpy(buffer, text.c_str());
+      |   ^~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:84:12: warning: Opened stream never closed. Potential resource leak [clang-analyzer-unix.Stream]
+   84 |     return false;
+      |            ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:63:3: note: Calling 'Repository::ReadFirstLine'
+   63 |   ReadFirstLine("version.txt", &version);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:78:23: note: Stream opened here
+   78 |   std::FILE* handle = std::fopen((data_dir_ + "/" + file_name).c_str(), "rb");
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:78:23: note: Assuming that 'fopen' is successful
+   78 |   std::FILE* handle = std::fopen((data_dir_ + "/" + file_name).c_str(), "rb");
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:79:3: note: Taking false branch
+   79 |   if (handle == nullptr) {
+      |   ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:83:3: note: Taking true branch
+   83 |   if (std::fgets(buffer, sizeof(buffer), handle) == nullptr) {
+      |   ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:84:12: note: Opened stream never closed. Potential resource leak
+   84 |     return false;
+      |            ^~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:87:3: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   87 |   std::fclose(handle);
+      |   ^~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:87:3: note: cast the expression to void to silence this warning
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:115:30: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  115 |   std::ofstream output(path, std::ios::binary | std::ios::trunc);
+      |                              ^~~~~~~~~~~~~~~~ ~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:325:59: warning: initializer list should have a trailing comma [readability-trailing-comma]
+  325 |                            std::to_string(item.created_at)}));
+      |                                                           ^
+      |                                                           ,
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:334:59: warning: initializer list should have a trailing comma [readability-trailing-comma]
+  334 |                            std::to_string(item.created_at)}));
+      |                                                           ^
+      |                                                           ,
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:345:58: warning: initializer list should have a trailing comma [readability-trailing-comma]
+  345 |                            std::to_string(item.joined_at)}));
+      |                                                          ^
+      |                                                          ,
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:353:71: warning: initializer list should have a trailing comma [readability-trailing-comma]
+  353 |                            std::to_string(static_cast<int>(item.type))}));
+      |                                                                       ^
+      |                                                                       ,
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:369:41: warning: initializer list should have a trailing comma [readability-trailing-comma]
+  369 |          std::to_string(item.updated_at)}));
+      |                                         ^
+      |                                         ,
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:381:59: warning: initializer list should have a trailing comma [readability-trailing-comma]
+  381 |                            std::to_string(item.created_at)}));
+      |                                                           ^
+      |                                                           ,
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:392:50: warning: initializer list should have a trailing comma [readability-trailing-comma]
+  392 |          std::to_string(item.total_expense_cents)}));
+      |                                                  ^
+      |                                                  ,
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:403:71: warning: initializer list should have a trailing comma [readability-trailing-comma]
+  403 |                            std::to_string(static_cast<int>(item.type))}));
+      |                                                                       ^
+      |                                                                       ,
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\repository.cpp:414:41: warning: initializer list should have a trailing comma [readability-trailing-comma]
+  414 |          std::to_string(item.created_at)}));
+      |                                         ^
+      |                                         ,
+
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:23:51: warning: initializer list should have a trailing comma [readability-trailing-comma]
+   23 |     0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2};
+      |                                                   ^
+      |                                                   ,
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:34:39: warning: result of multiplication in type 'int' is used as a pointer offset after an implicit widening conversion to type 'ptrdiff_t' [bugprone-implicit-widening-of-multiplication-result]
+   34 |     words[i] = (static_cast<uint32_t>(block[i * 4]) << 24) |
+      |                                       ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:34:45: note: make conversion explicit to silence this warning
+    6 |     words[i] = (static_cast<uint32_t>(block[i * 4]) << 24) |
+      |                                             ^~~~~
+      |                                             static_cast<ptrdiff_t>( )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:34:45: note: perform multiplication in a wider type
+   34 |     words[i] = (static_cast<uint32_t>(block[i * 4]) << 24) |
+      |                                             ^    
+      |                                             static_cast<ptrdiff_t>( )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:34:56: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   34 |     words[i] = (static_cast<uint32_t>(block[i * 4]) << 24) |
+      |                                                     ~~ ^~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:35:45: warning: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses]
+   35 |                (static_cast<uint32_t>(block[i * 4 + 1]) << 16) |
+      |                                             ^~~~~
+      |                                             (    )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:35:60: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   35 |                (static_cast<uint32_t>(block[i * 4 + 1]) << 16) |
+      |                                                         ~~ ^~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:36:45: warning: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses]
+   36 |                (static_cast<uint32_t>(block[i * 4 + 2]) << 8) |
+      |                                             ^~~~~
+      |                                             (    )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:36:60: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   36 |                (static_cast<uint32_t>(block[i * 4 + 2]) << 8) |
+      |                                                         ~~ ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:37:45: warning: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses]
+   37 |                (static_cast<uint32_t>(block[i * 4 + 3]));
+      |                                             ^~~~~
+      |                                             (    )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:41:70: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   41 |                   RotateRight(words[i - 15], 18) ^ (words[i - 15] >> 3);
+      |                                                                   ~~ ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:43:68: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   43 |                   RotateRight(words[i - 2], 19) ^ (words[i - 2] >> 10);
+      |                                                                 ~~ ^~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:85:70: warning: initializer list should have a trailing comma [readability-trailing-comma]
+   85 |                        0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
+      |                                                                      ^
+      |                                                                      ,
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:95:56: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   95 |     message.push_back(static_cast<char>((bit_length >> (i * 8)) & 0xFF));
+      |                                                     ~~ ^~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:95:67: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   95 |     message.push_back(static_cast<char>((bit_length >> (i * 8)) & 0xFF));
+      |                                                                 ~ ^~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:104:5: warning: result of multiplication in type 'int' is used as a pointer offset after an implicit widening conversion to type 'ptrdiff_t' [bugprone-implicit-widening-of-multiplication-result]
+  104 |     out[i * 4] = static_cast<unsigned char>((state[i] >> 24) & 0xFF);
+      |     ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:104:9: note: make conversion explicit to silence this warning
+  104 |     out[i * 4] = static_cast<unsigned char>((state[i] >> 24) & 0xFF);
+      |         ^~~~~
+      |         static_cast<ptrdiff_t>( )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:104:9: note: perform multiplication in a wider type
+  104 |     out[i * 4] = static_cast<unsigned char>((state[i] >> 24) & 0xFF);
+      |         ^    
+      |         static_cast<ptrdiff_t>( )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:104:58: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  104 |     out[i * 4] = static_cast<unsigned char>((state[i] >> 24) & 0xFF);
+      |                                                       ~~ ^~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:104:64: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  104 |     out[i * 4] = static_cast<unsigned char>((state[i] >> 24) & 0xFF);
+      |                                                              ~ ^~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:105:9: warning: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses]
+  105 |     out[i * 4 + 1] = static_cast<unsigned char>((state[i] >> 16) & 0xFF);
+      |         ^~~~~
+      |         (    )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:105:62: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  105 |     out[i * 4 + 1] = static_cast<unsigned char>((state[i] >> 16) & 0xFF);
+      |                                                           ~~ ^~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:105:68: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  105 |     out[i * 4 + 1] = static_cast<unsigned char>((state[i] >> 16) & 0xFF);
+      |                                                                  ~ ^~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:106:9: warning: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses]
+  106 |     out[i * 4 + 2] = static_cast<unsigned char>((state[i] >> 8) & 0xFF);
+      |         ^~~~~
+      |         (    )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:106:62: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  106 |     out[i * 4 + 2] = static_cast<unsigned char>((state[i] >> 8) & 0xFF);
+      |                                                           ~~ ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:106:67: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  106 |     out[i * 4 + 2] = static_cast<unsigned char>((state[i] >> 8) & 0xFF);
+      |                                                                 ~ ^~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:107:9: warning: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses]
+  107 |     out[i * 4 + 3] = static_cast<unsigned char>(state[i] & 0xFF);
+      |         ^~~~~
+      |         (    )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:107:60: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  107 |     out[i * 4 + 3] = static_cast<unsigned char>(state[i] & 0xFF);
+      |                                                          ~ ^~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:118:35: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  118 |     result.push_back(kHex[byte >> 4]);
+      |                                ~~ ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\sha256.cpp:119:34: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  119 |     result.push_back(kHex[byte & 0x0F]);
+      |                                ~ ^~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\test_main.cpp:147:5: warning: 'emplace_back' is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation]
+  146 |   for (int i = 0; i < kThreads; ++i) {
+  147 |     workers.emplace_back([&records, user_id, ledger_id, category_id,
+      |     ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\test_main.cpp:148:38: warning: redundant empty parameter list in lambda expression [readability-redundant-lambda-parameter-list]
+  148 |                           fixed_time]() {
+      |                                      ^~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:59:3: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   59 |   localtime_s(&tm_value, &value);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:59:3: note: cast the expression to void to silence this warning
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:61:3: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   61 |   std::snprintf(buffer, sizeof(buffer), "%04d-%02d-%02d %02d:%02d:%02d",
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   62 |                 tm_value.tm_year + 1900, tm_value.tm_mon + 1, tm_value.tm_mday,
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   63 |                 tm_value.tm_hour, tm_value.tm_min, tm_value.tm_sec);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:61:3: note: cast the expression to void to silence this warning
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:69:3: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   69 |   localtime_s(&tm_value, &value);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:69:3: note: cast the expression to void to silence this warning
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:71:3: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+   71 |   std::snprintf(buffer, sizeof(buffer), "%04d-%02d-%02d %02d:%02d",
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                 tm_value.tm_year + 1900, tm_value.tm_mon + 1, tm_value.tm_mday,
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                 tm_value.tm_hour, tm_value.tm_min);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:71:3: note: cast the expression to void to silence this warning
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:162:3: warning: the value returned by this function should not be disregarded; neglecting it may lead to errors [cert-err33-c]
+  162 |   std::snprintf(buffer, sizeof(buffer), "%s%lld.%02lld", negative ? "-" : "",
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  163 |                 static_cast<long long>(integer_part),
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  164 |                 static_cast<long long>(fraction_part));
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:162:3: note: cast the expression to void to silence this warning
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:203:21: warning: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses]
+  203 |     integer_value = integer_value * 10 + (ch - '0');
+      |                     ^~~~~~~~~~~~~~~~~~
+      |                     (                 )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:209:35: warning: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses]
+  209 |       fraction_text.empty() ? 0 : (fraction_text[0] - '0') * 10 +
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                   (                            )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:211:21: warning: '*' has higher precedence than '+'; add parentheses to explicitly specify the order of operations [readability-math-missing-parentheses]
+  211 |   long long value = integer_value * 100 + fraction_value;
+      |                     ^~~~~~~~~~~~~~~~~~~
+      |                     (                  )
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:239:40: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  239 |     unsigned int value = generator() & 0xFF;
+      |                                      ~ ^~~~
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:240:36: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  240 |     result.push_back(kHex[value >> 4]);
+      |                                 ~~ ^
+D:\新建文件夹\Trae-CN\default\实验4_241220059_周帅\code\util.cpp:241:35: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  241 |     result.push_back(kHex[value & 0x0F]);
+      |                                 ~ ^~~~

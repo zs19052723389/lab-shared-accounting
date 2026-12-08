@@ -1,0 +1,10 @@
+本目录对应实验要求中的“形式化工具验证结果”。
+
+说明：ESBMC 官方仅提供 Linux AppImage 与源码构建方式，本机为 Windows 11 且未安装 WSL，
+无法运行 ESBMC。按实验说明“因为项目规模、语言、特性等原因无法使用形式化工具的，
+则需要另选一个静态分析工具”，第二个分析工具选用 clang-tidy 23.1.7。
+
+因此本目录中的 true_positive.json 与 false_positive.json 记录的是 clang-tidy 的检出结果，
+JSON 的 tool 字段已标注为“clang-tidy 23.1.7（替代 ESBMC）”，并带有 replacement 说明字段。
+clang-tidy 的原始输出见 clang_tidy_report.txt，运行脚本与配置见
+project/analysis/run_clang_tidy.ps1 与 project/.clang-tidy。

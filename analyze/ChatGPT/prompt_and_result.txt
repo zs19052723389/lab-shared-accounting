@@ -1,0 +1,31 @@
+大模型分析记录
+==============
+
+模型：DeepSeek-V4.1-Flash
+输入模块：util.cpp（金额与时间解析）、repository.cpp（持久化）、
+          query_service.cpp（统计）、budget_service.cpp（预算）、
+          record_service.cpp（状态机与并发）
+
+提示词
+------
+你是一名 C++ 代码审计专家。下面给出多人共享记账系统的 5 个关键模块
+（util.cpp 金额与时间解析、repository.cpp 持久化、query_service.cpp 统计、
+budget_service.cpp 预算、record_service.cpp 状态机与并发）。
+请完成：
+1. 按 CWE 分类列出真实缺陷，给出文件、函数、行号、触发条件与影响；
+2. 明确区分“确定缺陷 / 可疑点 / 非缺陷”，不要臆造；
+3. 每个缺陷给出最小修复建议，不要重写整个模块；
+4. 用表格输出，不评价代码风格，不重复静态分析工具已给出的结论。
+
+输出与人工核查结果
+------------------
+L1 util.cpp ParseTime：stoi 未限长度，超长数字抛异常      成立（libFuzzer 复现，已修复）
+L2 repository.cpp Clean：char[64] 加 strcpy，超长字段越界  成立（clang-tidy 与 ASan 证实，已修复）
+L3 budget_service.cpp ListBudgets：new 后未释放            成立（两个静态工具均漏报，已修复）
+L4 auth_service.cpp Register：查重与插入不在同一临界区     成立（未修复，列入后续改进）
+L5 repository.cpp ToInt64：损坏数据触发 stoll 异常         成立（未修复，列入后续改进）
+X1 ParseMoney 上限判断可被绕过                             不成立（上限远小于 int64）
+X2 Status 返回对象存在悬垂引用                             不成立（按值返回）
+
+结论：7 条候选中 5 条成立、2 条不成立，按条目记录在同目录的
+true_positive.json 与 false_positive.json 中。

@@ -1,0 +1,18 @@
+模糊测试记录说明
+================
+本目录保存模糊测试的用例与结果：
+- fuzz_target.cpp      模糊测试目标（libFuzzer 入口，按首字节分发 M/T/R 三类输入）
+- seeds/               初始语料（金额、时间、备注格式样例）
+- crash-cfe841...      崩溃用例 1：栈缓冲区溢出（65 字节）
+- crash-e75d48...      崩溃用例 2：未捕获 std::out_of_range（21 字节）
+- fuzz_summary.txt     工具、构建命令、两轮崩溃与修复后回归记录
+
+编译脚本与源码位于 project/analysis/build_fuzz.ps1 与 project/fuzz_target.cpp，
+运行方式：
+
+    powershell -File project\analysis\build_fuzz.ps1 -LlvmDir <LLVM 根目录>
+    build\fuzz_target.exe test\fuzz\seeds -max_total_time=60
+
+复现单个用例：
+
+    build\fuzz_target.exe test\fuzz\crash-e75d483f20aaa51c99da279cdb9b0303e97dbf41

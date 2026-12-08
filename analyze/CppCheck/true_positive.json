@@ -1,0 +1,57 @@
+{
+  "project": "多人共享记账系统（C++17）",
+  "experiment": "实验四：软件分析、测试与修复",
+  "tool": "Cppcheck 2.22.0",
+  "description": "Cppcheck 检出并经人工复核确认真实存在的问题。",
+  "analyzed_revision": "1683354（植入缺陷后的版本）",
+  "generated_at": "2026-12-08",
+  "summary": {
+    "total": 3,
+    "true_positive": 3,
+    "false_positive": 0
+  },
+  "items": [
+    {
+      "tool": "cppcheck",
+      "tool_version": "Cppcheck 2.22.0",
+      "check": "legacyUninitvar",
+      "severity": "error",
+      "file": "query_service.cpp",
+      "line": 167,
+      "message": "Uninitialized variable: total",
+      "verdict": "true_positive",
+      "reason": "total 未初始化即参与累加，返回值依赖栈上的随机值",
+      "defect_id": "D2",
+      "introduced_by": "planted",
+      "id": "CPP-025"
+    },
+    {
+      "tool": "cppcheck",
+      "tool_version": "Cppcheck 2.22.0",
+      "check": "resourceLeak",
+      "severity": "error",
+      "file": "repository.cpp",
+      "line": 84,
+      "message": "Resource leak: handle",
+      "verdict": "true_positive",
+      "reason": "fgets 返回空时直接 return，FILE* 未关闭",
+      "defect_id": "D4",
+      "introduced_by": "planted",
+      "id": "CPP-034"
+    },
+    {
+      "tool": "cppcheck",
+      "tool_version": "Cppcheck 2.22.0",
+      "check": "knownConditionTrueFalse",
+      "severity": "style",
+      "file": "util.cpp",
+      "line": 209,
+      "message": "Condition 'fraction_text.empty()' is always false",
+      "verdict": "true_positive",
+      "reason": "fraction_text 在此之前已被补齐到两位，empty() 恒为 false，三元表达式的空分支是死代码，属真实存在的冗余判定",
+      "defect_id": "N1",
+      "introduced_by": "natural",
+      "id": "CPP-050"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "project": "多人共享记账系统（C++17）",
+  "experiment": "实验四：软件分析、测试与修复",
+  "tool": "DeepSeek-V4.1-Flash（大语言模型）",
+  "description": "大模型分析提出但经人工核查确认不成立的问题。",
+  "analyzed_revision": "1683354（植入缺陷后的版本）",
+  "generated_at": "2026-12-08",
+  "summary": {
+    "total": 2,
+    "true_positive": 0,
+    "false_positive": 2
+  },
+  "prompt_file": "prompt_and_result.txt",
+  "manual_review": "7 条候选中 5 条成立、2 条不成立",
+  "items": [
+    {
+      "id": "LLM-006",
+      "file": "util.cpp",
+      "function": "ParseMoney",
+      "line": 162,
+      "category": "整数溢出",
+      "message": "模型认为金额累加的上限判断可被绕过导致溢出。",
+      "verdict": "false_positive",
+      "reason": "integer_value 在累加过程中一旦超过 1e11 即返回，乘以 100 后最大 1e13，远小于 int64 上限。"
+    },
+    {
+      "id": "LLM-007",
+      "file": "status.h",
+      "function": "Status",
+      "line": 14,
+      "category": "悬垂引用",
+      "message": "模型认为 Status 返回的对象存在悬垂引用。",
+      "verdict": "false_positive",
+      "reason": "Status 按值返回，内部 std::string 自行持有内存，不存在引用生命周期问题。"
+    }
+  ]
+}
